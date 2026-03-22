@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaomei Yan | USTC</title>
+    <meta name="description" content="Chaomei Yan - CS Graduate Student at USTC, Systems Researcher">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --text-secondary: #555;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --tag-bg: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-info .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .profile-info .bio {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 4px 12px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .links a:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .links a svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Sections */
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Research Interests */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .research-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: box-shadow 0.2s;
+        }
+
+        .research-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .research-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .research-card ul {
+            list-style: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .research-card ul li {
+            padding: 3px 0;
+        }
+
+        .research-card ul li::before {
+            content: '›';
+            margin-right: 8px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* OSS Table */
+        .oss-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .oss-table th {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid var(--border);
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .oss-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .oss-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .oss-table a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .oss-table a:hover {
+            text-decoration: underline;
+        }
+
+        .domain-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--tag-bg);
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .project-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .project-card h3 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .project-card h3 a:hover {
+            color: var(--accent);
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Tech Stack */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tech-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .tech-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        footer {
+            padding: 32px 0;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        footer .quote {
+            font-style: italic;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile { flex-direction: column; align-items: center; text-align: center; }
+            .links { justify-content: center; }
+            .research-grid { grid-template-columns: 1fr; }
+            .project-grid { grid-template-columns: 1fr; }
+            header { padding: 40px 0 30px; }
+        }
+
+        @media (max-width: 480px) {
+            .profile-info h1 { font-size: 24px; }
+            .oss-table { font-size: 13px; }
+            .oss-table td, .oss-table th { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="profile">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/73860468" alt="Chaomei Yan">
+            <div class="profile-info">
+                <h1>Chaomei Yan</h1>
+                <div class="subtitle">CS Graduate Student @ University of Science and Technology of China</div>
+                <div class="bio">
+                    Systems researcher focused on storage, database internals, and AI infrastructure.
+                    Building next-generation intelligent systems with AI Agent technologies.
+                    Active open-source contributor across database and infrastructure projects.
+                </div>
+                <div class="links">
+                    <a href="https://github.com/yanchaomei">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                    <a href="mailto:782294150@qq.com">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <h2>Research Interests</h2>
+        <div class="research-grid">
+            <div class="research-card">
+                <h3>Storage & Database</h3>
+                <ul>
+                    <li>Key-Value Stores</li>
+                    <li>LSM-Tree / B-Tree</li>
+                    <li>Transaction Processing</li>
+                    <li>Query Optimization</li>
+                </ul>
+            </div>
+            <div class="research-card">
+                <h3>Memory Systems</h3>
+                <ul>
+                    <li>PMEM / CXL</li>
+                    <li>Memory Management</li>
+                    <li>RDMA Networking</li>
+                    <li>Caching Strategies</li>
+                </ul>
+            </div>
+            <div class="research-card">
+                <h3>AI Systems</h3>
+                <ul>
+                    <li>LLM Inference Optimization</li>
+                    <li>AI Agent Architecture</li>
+                    <li>MCP & Tool Use</li>
+                    <li>Multi-Agent Collaboration</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Open Source Contributions</h2>
+        <table class="oss-table">
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Domain</th>
+                    <th>Contribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="https://github.com/facebook/rocksdb">RocksDB</a></td>
+                    <td><span class="domain-tag">Embedded KV Store</span></td>
+                    <td>Performance optimization</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a></td>
+                    <td><span class="domain-tag">LLM Serving</span></td>
+                    <td>Transfer engine & KVCache</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/apache/kvrocks">Apache Kvrocks</a></td>
+                    <td><span class="domain-tag">Redis-compatible KV</span></td>
+                    <td>Storage engine</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/4paradigm/OpenMLDB">OpenMLDB</a></td>
+                    <td><span class="domain-tag">ML Feature Platform</span></td>
+                    <td>Database kernel</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/hpcaitech/ColossalAI">ColossalAI</a></td>
+                    <td><span class="domain-tag">Distributed AI</span></td>
+                    <td>Training framework</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/kmesh-net/kmesh">Kmesh</a></td>
+                    <td><span class="domain-tag">eBPF Service Mesh</span></td>
+                    <td>Kernel-native networking</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/microsoft/LightGBM">LightGBM</a></td>
+                    <td><span class="domain-tag">Gradient Boosting</span></td>
+                    <td>ML framework</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3><a href="https://github.com/yanchaomei/3R-Memory-Manager">3R-Memory-Manager</a></h3>
+                <p>OS Competition project — custom memory management system with innovative 3R strategy</p>
+            </div>
+            <div class="project-card">
+                <h3><a href="https://github.com/yanchaomei/Cminus-F-Compiler">Cminus-F-Compiler</a></h3>
+                <p>Full compiler implementation for C-minus language, from lexer to code generation</p>
+            </div>
+            <div class="project-card">
+                <h3><a href="https://github.com/yanchaomei/Inventory-management-system">Inventory Management System</a></h3>
+                <p>Full-stack inventory system with Python + tkinter + MySQL</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Tech Stack</h2>
+        <div class="tech-tags">
+            <span class="tech-tag"><span class="tech-dot" style="background:#00599C"></span>C/C++</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#3776AB"></span>Python</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#00ADD8"></span>Go</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#DEA584"></span>Rust</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#76B900"></span>CUDA</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#FCC624"></span>Linux</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#2C2D72"></span>RocksDB</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#FF6F00"></span>RDMA</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#0071C5"></span>PMEM</span>
+            <span class="tech-tag"><span class="tech-dot" style="background:#7C3AED"></span>MCP</span>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="quote">"Building systems that think — from storage engines to intelligent agents."</div>
+        <div>&copy; 2026 Chaomei Yan</div>
+    </div>
+</footer>
+
+</body>
+</html>
